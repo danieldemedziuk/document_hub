@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="sale_offer_form_inherit_document_hub" model="ir.ui.view">
+        <field name="name">sale_offer.form.inherit.document_hub</field>
+        <field name="model">sale_offer</field>
+        <field name="inherit_id" ref="sale_offer.sale_offer_form_view"/>
+        <field name="arch" type="xml">
+            <button name="action_draft" position="attributes">
+                <attribute name="confirm">Are you sure you want to set this offer to draft? It will have to be approved and sent again, and its files will be removed from its document in Document hub.</attribute>
+            </button>
+        </field>
+    </record>
+
+</odoo>

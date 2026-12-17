@@ -43,22 +43,19 @@ class SaleOffer(models.Model):
             })
     
     def unplug_attachment(self):
-        self.ensure_one()
-        
-        Document = self.env['document_hub.document']
-        doc = Document.sudo().search([('topic', '=', self.name)], limit=1)
-        
-        if doc:
-            doc.sudo().write({
-                'file_ids': [(5, 0, 0)],
-            })
-            
+        Document = self.env['document_hub.document'].sudo()
+        for offer in self:
+            doc = Document.search([('topic', '=', offer.name)], limit=1)
+            if doc:
+                doc.write({'file_ids': [(5, 0, 0)]})
+
     def action_mark_to_implement(self):
-        super(SaleOffer, self).action_mark_to_implement()
+        res = super().action_mark_to_implement()
         self.sync_attachments_to_document_hub()
+        return res
     
     def action_draft(self):
-        super(SaleOffer, self).action_draft()
-        self.unplug_attachment()
-        
-    
+        reset = self.filtered(lambda offer: offer.state != 'draft')
+        res = super().action_draft()
+        reset.filtered(lambda offer: offer.state == 'draft').unplug_attachment()
+        return res
