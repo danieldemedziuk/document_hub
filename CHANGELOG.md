@@ -13,6 +13,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The confirmation of `sale_offer.action_draft` on the offer form (view
   `document_hub.sale_offer_form_inherit_document_hub`) says that the offer's files are removed from its document.
 
+### Removed
+
+- The sequence `document_hub.ir_sequence_technology_document_hub_document` (prefix `DOC-T/`), which was bound to
+  the company with ID 2 and broke installation on databases without it. On a new database only the main company has 
+  a `document_hub.document` sequence.
+
 ### Fixed
 
 - `sale_offer.action_draft` works on several offers at once: `unplug_attachment()` takes a recordset in place of
